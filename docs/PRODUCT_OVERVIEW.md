@@ -109,7 +109,7 @@ Build a restaurant-first local discovery and food delivery platform. The first v
 
 These are starting assumptions for planning, not final commitments.
 
-## Key product decisions still open
+## Locked MVP decision\n\n**Cart rule: one restaurant per order.** A customer can add dishes only from the same restaurant to a single cart. To order from another restaurant, they must place a separate order. This keeps checkout, restaurant acceptance, preparation, dispatch, refunds and support manageable during the first pilot. Multi-restaurant carts can be reconsidered only after the pilot demonstrates reliable operations.\n\n## Key product decisions still open
 
 - Which exact streets or pocket of Anna Nagar have the strongest restaurant cluster and practical delivery routes?
 - Which restaurant types and cuisines are most interested and likely to generate repeat orders?
