@@ -21,7 +21,7 @@ Requirements: Node.js 20+ and npm.
 4. Run npm run dev.
 5. Open http://localhost:3000.
 
-The demo storefront uses fictional sample restaurants. Test orders are held in server memory and no payment is collected.
+The demo storefront uses fictional sample restaurants. Order creation is disabled in demo mode; a PostgreSQL database and authenticated customer account are required for database-backed testing.
 
 ## App routes
 
@@ -36,7 +36,7 @@ Next.js, React, TypeScript, Prisma and PostgreSQL. Demo mode is available withou
 
 ## Current development status
 
-The initial application foundation and data model have been committed. This is not a production-ready or publicly launched platform. Customer authentication, database-backed sessions, role-scoped merchant/delivery APIs, staff provisioning, order validation, private tracking tokens and database rate limiting are now in the code. Payment processing, email/phone verification, mapping, notifications, backups, migration history and hosting are not yet configured. Merchant and delivery APIs are intentionally locked until authentication is implemented.
+The initial application foundation and data model have been committed. This is not a production-ready or publicly launched platform. Customer authentication, database-backed sessions, role-scoped merchant/delivery APIs, staff provisioning, order validation, private tracking tokens and database rate limiting are now in the code. Payment processing, email/phone verification, mapping, notifications, backups, migration history and hosting are not yet configured. Merchant and delivery APIs require role-scoped authenticated accounts.
 
 See docs/IMPLEMENTATION_STATUS.md and docs/SECURITY_AND_DEPLOYMENT.md for setup steps, security controls and launch blockers. See docs/PRODUCT_OVERVIEW.md and docs/CHENNAI_PILOT_PLAN.md for product scope and pilot assumptions.
 
