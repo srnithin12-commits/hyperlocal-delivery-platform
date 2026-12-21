@@ -1,14 +1,5 @@
-# Customer app
+# Customer experience
 
-Planned mobile app for customers.
+The first customer-facing implementation lives in the root Next.js application at app/page.tsx. It includes restaurant discovery, sample menus, a one-restaurant cart, demo checkout and basic order-number lookup.
 
-Initial scope:
-- Location selection and serviceability check.
-- Nearby merchant discovery.
-- Store catalogue and product details.
-- Cart and checkout.
-- Order status and delivery tracking.
-
-Planned stack: React Native + Expo + TypeScript.
-
-Implementation has not started yet.
+This directory is retained for future separation if the product later needs an independent customer application. Do not build a second app here during the initial pilot.
