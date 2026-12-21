@@ -80,8 +80,8 @@
 
 ## Current status
 
-**Completed in repository:** initial Next.js/TypeScript application foundation, customer storefront, sample restaurant catalogue, one-restaurant demo cart, test checkout, basic order-number lookup, Prisma/PostgreSQL schema, development seed script, portal preview pages and a GitHub Actions build workflow.
+**Implemented in repository:** Next.js/TypeScript foundation; customer restaurant catalogue and one-restaurant checkout UI; PostgreSQL/Prisma schema; customer registration and login; bcrypt password hashes; hashed server-side session and tracking tokens; HTTP-only session cookies; same-origin mutation checks; database-backed rate limits; customer order creation and order history; restaurant-scoped menu/order APIs; delivery assignment ownership and guarded status updates; admin restaurant onboarding, staff provisioning and delivery assignment APIs; browser security headers; CI workflow.
 
-**Still in progress / blocked on real setup:** secure authentication and role permissions, merchant menu/order management, delivery assignment and partner workflow, admin controls, persistent order tracking ownership, payment integration, maps/address validation, notifications, production hosting, real restaurant onboarding and field validation of the service boundary.
+**Not yet provisioned or verified:** a real PostgreSQL instance, production host, admin account, verified restaurant/staff accounts, customer email/phone verification, password recovery, admin MFA, reviewed migration history, payment provider, maps/address validation, notifications, backups and automated end-to-end security tests. GitHub Actions build checks have been queued but no successful run has been confirmed.
 
-**Important:** this is not a live service and must not accept public orders yet. Demo mode is for local preview only; merchant and delivery API endpoints are deliberately locked until access controls are implemented.
+**Important:** this is still not a live service. Demo mode is for catalogue preview only; order creation and tracking require database mode. Do not accept public orders or payments until the database is connected, security launch gates are completed and the app is deployed and tested.
