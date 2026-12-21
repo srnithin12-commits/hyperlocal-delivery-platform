@@ -5,7 +5,7 @@ import {requireRole} from "@/lib/auth";
 import {isSameOrigin} from "@/lib/request-security";
 export async function GET(){
  const user=await requireRole(["DELIVERY","ADMIN"]);if(!user)return NextResponse.json({error:"Delivery partner account required."},{status:401});
- const deliveries=await prisma.deliveryAssignment.findMany({where:user.role==="ADMIN"?{}:{assignedUserId:user.id},include:{order:{include:{restaurant:{select:{name:true,address:true}},items:true}}},orderBy:{assignedAt:"desc"},take:100});
+ const deliveries=await prisma.deliveryAssignment.findMany({where:user.role==="ADMIN"?{}:{assignedUserId:user.id},select:{id:true,orderId:true,partnerName:true,partnerPhone:true,assignedAt:true,pickedUpAt:true,deliveredAt:true,order:{select:{orderNumber:true,status:true,customerName:true,customerPhone:true,deliveryAddress:true,totalPaise:true,createdAt:true,restaurant:{select:{name:true,address:true}},items:true}}},orderBy:{assignedAt:"desc"},take:100});
  return NextResponse.json({deliveries});
 }
 const body=z.object({orderId:z.string().min(1),status:z.enum(["PICKED_UP","DELIVERED"]),note:z.string().trim().max(300).optional()});
