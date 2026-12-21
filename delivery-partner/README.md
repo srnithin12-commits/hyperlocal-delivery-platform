@@ -1,14 +1,5 @@
-# Delivery partner app
+# Delivery partner workflow
 
-Planned mobile workflow for delivery partners.
+The first delivery-partner preview lives at app/delivery/page.tsx in the root Next.js application. Delivery APIs are intentionally locked until verified partner identity and assignment ownership are implemented.
 
-Initial scope:
-- Secure sign-in.
-- Assigned delivery list.
-- Pickup and drop-off instructions.
-- Delivery status updates.
-- Issue reporting.
-
-Planned stack: React Native + Expo + TypeScript.
-
-Implementation has not started yet.
+Future scope includes assigned jobs, restaurant pickup, customer drop-off, status timestamps and issue reporting.
