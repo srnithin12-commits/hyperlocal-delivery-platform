@@ -17,7 +17,7 @@ This is a working-code foundation, not a production-ready or publicly launched f
 
 - Demo mode is the default. Test orders are held in server memory and disappear when the server restarts.
 - Database mode requires PostgreSQL, migrations and seed data.
-- Authentication and role-based authorisation are not implemented. Merchant and delivery APIs intentionally return 401 until secure access controls are built.
+- Customer registration/login, hashed server-side sessions, role checks, restaurant-scoped merchant APIs, delivery assignment ownership and admin provisioning have been implemented. Email/phone verification, password recovery and admin MFA remain outstanding.
 - Admin page is informational only and has no admin actions.
 - Payment gateway, UPI, refunds, maps, address geocoding, address serviceability, SMS/WhatsApp notifications and live rider location are not integrated.\n- Customer order status lookup uses a private random tracking token; rate limiting and a production-grade customer account/ownership flow are still required.
 - Demo delivery fee is a sample value only.
@@ -55,3 +55,4 @@ Implement and test authentication, role-based permissions, restaurant-scoped acc
 - One restaurant per order.
 - Mobile-first web experience before native apps.
 - Human-assisted dispatch for the first pilot.
+\n\nSee docs/SECURITY_AND_DEPLOYMENT.md for backend controls, first database setup and production launch gates.\n
