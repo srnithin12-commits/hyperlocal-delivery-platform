@@ -7,7 +7,7 @@ export async function GET(){
  const user=await requireRole(["RESTAURANT","ADMIN"]);if(!user)return NextResponse.json({error:"Restaurant account required."},{status:401});
  const memberships=await prisma.restaurantMember.findMany({where:user.role==="ADMIN"?{}:{userId:user.id},select:{restaurantId:true}});
  const ids=memberships.map(x=>x.restaurantId);
- const orders=await prisma.order.findMany({where:{restaurantId:{in:ids}},include:{restaurant:{select:{name:true}},items:true,delivery:true},orderBy:{createdAt:"desc"},take:100});
+ const orders=await prisma.order.findMany({where:{restaurantId:{in:ids}},select:{id:true,orderNumber:true,customerName:true,customerPhone:true,deliveryAddress:true,status:true,subtotalPaise:true,deliveryFeePaise:true,totalPaise:true,createdAt:true,restaurant:{select:{name:true}},items:true,delivery:true},orderBy:{createdAt:"desc"},take:100});
  return NextResponse.json({orders});
 }
 const body=z.object({orderId:z.string().min(1),status:z.enum(["ACCEPTED","REJECTED","PREPARING","READY_FOR_PICKUP"]),note:z.string().trim().max(300).optional()});
