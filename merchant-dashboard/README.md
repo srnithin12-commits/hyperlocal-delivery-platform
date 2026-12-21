@@ -1,14 +1,5 @@
-# Merchant dashboard
+# Restaurant dashboard
 
-Planned web dashboard for participating local businesses and authorised operations staff.
+The first restaurant portal preview lives at app/restaurant/page.tsx in the root Next.js application. The merchant API routes are intentionally locked until secure authentication and restaurant-scoped authorisation are implemented.
 
-Initial scope:
-- Merchant sign-in and store profile.
-- Product catalogue, prices and stock availability.
-- Incoming order management.
-- Preparation status updates.
-- Basic order history.
-
-Planned stack: Next.js + TypeScript.
-
-Implementation has not started yet.
+Future scope includes restaurant profile and hours, menu editing, availability, order acceptance, preparation status and order history.
