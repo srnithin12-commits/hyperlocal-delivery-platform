@@ -80,4 +80,8 @@
 
 ## Current status
 
-Repository setup and planning documents are in place. Application code and production services have not yet been built or configured.
+**Completed in repository:** initial Next.js/TypeScript application foundation, customer storefront, sample restaurant catalogue, one-restaurant demo cart, test checkout, basic order-number lookup, Prisma/PostgreSQL schema, development seed script, portal preview pages and a GitHub Actions build workflow.
+
+**Still in progress / blocked on real setup:** secure authentication and role permissions, merchant menu/order management, delivery assignment and partner workflow, admin controls, persistent order tracking ownership, payment integration, maps/address validation, notifications, production hosting, real restaurant onboarding and field validation of the service boundary.
+
+**Important:** this is not a live service and must not accept public orders yet. Demo mode is for local preview only; merchant and delivery API endpoints are deliberately locked until access controls are implemented.
