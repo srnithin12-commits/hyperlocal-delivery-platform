@@ -8,7 +8,9 @@
     "start": "next start",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "db:validate": "prisma validate"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
