@@ -1,14 +1,15 @@
 # Development roadmap
 
-## Phase 1 — Chennai pilot discovery
+## Phase 1 — Anna Nagar pilot discovery
 
-- Select 2–3 candidate neighbourhoods for comparison.
-- Speak with local merchants and potential customers.
+- Treat Anna Nagar, Chennai as the selected first pilot locality.
+- Identify a compact cluster of streets and nearby merchants; do not assume all of Anna Nagar is in the first service zone.
+- Speak with at least 10 potential merchants and a small group of likely customers.
 - Check merchant density, product fit, delivery routes and operating hours.
-- Choose one pilot locality and define its initial service boundary.
+- Validate a proposed 2–3 km service radius against real routes and delivery capacity.
 - Agree the first category, delivery model and customer support process.
 
-**Exit condition:** a realistic pilot area, a small group of interested merchants and a validated operating model.
+**Exit condition:** a clearly mapped, practical Anna Nagar pilot pocket, a small group of interested merchants and a validated operating model.
 
 ## Phase 2 — Product and technical foundation
 
@@ -54,9 +55,10 @@
 
 **Exit condition:** a test order can be accepted, prepared, assigned, picked up and delivered with an auditable status history.
 
-## Phase 6 — Chennai pilot readiness
+## Phase 6 — Anna Nagar pilot readiness
 
-- Select and onboard the initial merchant cohort.
+- Select the first streets/service boundary within Anna Nagar.
+- Onboard the initial merchant cohort.
 - Confirm delivery partner availability and safety procedures.
 - Configure payment methods after provider approval and integration testing.
 - Test refunds, cancellations, substitutions and reconciliation.
@@ -67,11 +69,11 @@
 
 ## Phase 7 — Controlled launch and learning
 
-- Open to a limited customer group in the selected locality.
+- Open to a limited customer group inside the selected Anna Nagar pilot boundary.
 - Monitor fulfilment, support issues and delivery costs daily.
 - Collect merchant and customer feedback.
 - Fix reliability and usability issues before marketing expansion.
-- Expand to adjacent areas only when the pilot meets agreed service and financial targets.
+- Expand to adjacent Anna Nagar pockets only when the pilot meets agreed service and financial targets.
 
 ## Current status
 
