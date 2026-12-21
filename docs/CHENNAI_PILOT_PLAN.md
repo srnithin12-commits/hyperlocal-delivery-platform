@@ -1,0 +1,161 @@
+# Chennai pilot plan
+
+## Objective
+
+Validate a neighbourhood commerce and delivery service in Chennai before investing in a city-wide rollout. The first release should prove that customers can discover nearby independent merchants, place an order and receive it reliably—and that merchants and delivery partners can operate the workflow without excessive manual effort.
+
+## 1. Launch geography
+
+Do not launch across all of Chennai at once. Compare a small shortlist of candidate neighbourhoods and select one compact, contiguous service zone.
+
+Score each candidate locality against:
+- Number and variety of interested independent merchants within a short radius.
+- Concentration of likely repeat-use customers.
+- Practical pickup and drop-off routes at the intended operating hours.
+- Availability of delivery partners.
+- Ease of founder/operator access for onboarding and resolving issues.
+- Competition and customer alternatives.
+
+Set an initial operating radius of roughly 2–3 km around the selected merchant cluster, then adjust based on real travel times and service capacity. The radius is a planning assumption, not a customer-facing promise.
+
+**Locality decision: pending field validation.** Candidate areas should be selected after understanding where the founder can recruit merchants and supervise the first deliveries. Do not commit to a neighbourhood based on assumptions alone.
+
+## 2. First category
+
+Start with one category or a tightly controlled group of everyday-needs merchants. A practical starting hypothesis is neighbourhood grocery and general stores, subject to merchant interviews and fulfilment feasibility.
+
+Choose the category that offers:
+- Frequent or repeat customer need.
+- A manageable catalogue and stock process.
+- Merchants willing to update availability and accept digital orders.
+- Low complexity for packing, substitutions and delivery.
+- Enough local supply to make the app useful.
+
+Avoid launching every category at once. Do not include medicines, alcohol or other regulated categories until licensing and compliance requirements have been reviewed.
+
+## 3. Initial pilot size
+
+Planning targets for the first controlled pilot:
+- 10–15 participating merchants.
+- One locality and a limited service boundary.
+- A small, scheduled delivery roster.
+- A closed group of test customers before public launch.
+- Limited operating hours aligned with merchant and delivery availability.
+
+These are targets to validate, not promises or current partnerships.
+
+## 4. Customer journey
+
+1. Customer opens the mobile-friendly website.
+2. Customer enters and confirms a delivery address.
+3. Platform checks whether the address is inside the pilot service zone.
+4. Customer sees stores currently accepting orders.
+5. Customer browses products and adds items to cart.
+6. Server rechecks stock, price, fees and serviceability.
+7. Customer selects an available payment method and places the order.
+8. Merchant accepts or rejects the order and updates preparation status.
+9. Operations assigns a delivery partner.
+10. Delivery partner confirms pickup and delivery.
+11. Customer sees the final status and can contact support if needed.
+
+## 5. Merchant workflow
+
+- Operations verifies and onboards each merchant.
+- Merchant maintains store hours, catalogue, prices and availability.
+- New orders appear in a simple order queue.
+- Merchant accepts or rejects within a defined response window.
+- Merchant marks the order as preparing and ready for pickup.
+- Merchant can report unavailable items and propose substitutions through a controlled process.
+
+For the earliest pilot, operations may help merchants update catalogues and manage orders manually. The software should make this process visible and auditable rather than pretending it is fully automated.
+
+## 6. Delivery model
+
+Begin with admin-assisted dispatch rather than complex automatic rider matching.
+
+Minimum delivery statuses:
+- Assigned
+- Accepted by delivery partner
+- Picked up
+- Delivered
+- Delivery issue / failed
+
+Record timestamps for each status. Do not expose a live map or promise an exact ETA until location accuracy, rider consent, battery/network behaviour and operational reliability are tested.
+
+## 7. MVP feature boundary
+
+### Build now
+- Phone-based sign-in with secure authentication.
+- Customer address and serviceability check.
+- Store listing and product catalogue.
+- Product availability and price.
+- Cart and checkout.
+- Order creation and status history.
+- Merchant order acceptance and preparation updates.
+- Admin-assisted delivery assignment.
+- Delivery partner status updates.
+- Basic notifications and support contact.
+- Basic admin order monitoring.
+
+### Do not build yet
+- City-wide coverage.
+- 10-minute delivery promises.
+- Complex promotions, subscriptions or loyalty.
+- AI recommendations.
+- Automated fleet optimisation.
+- Multi-warehouse inventory.
+- Dedicated native apps before validating the web MVP.
+- Regulated product categories before compliance review.
+
+## 8. Technology direction
+
+Use a mobile-first web/PWA approach for the first pilot:
+- Next.js + TypeScript for customer and merchant/admin interfaces.
+- A mobile-first delivery partner interface.
+- Node.js + TypeScript backend.
+- PostgreSQL database with Prisma.
+- A mapping/geocoding provider selected after comparing coverage, pricing and terms.
+- An India-supported payment provider selected after business onboarding and fee review.
+
+This is a proposed implementation direction. No payment, map or production service is connected yet.
+
+## 9. Chennai and India readiness
+
+- Display prices and fees in INR.
+- Validate UPI and other supported payment methods through a properly onboarded provider.
+- If cash on delivery is offered, define cash collection, reconciliation and failed-delivery controls.
+- Design for common Android devices and variable mobile connectivity.
+- Start English-first; test whether Tamil interface support is needed for customers, merchants and delivery partners.
+- Set realistic delivery windows using actual routes, traffic, merchant preparation and partner capacity.
+- Collect only the personal and location data needed to fulfil orders and provide support.
+- Review privacy, consumer, tax, payment, labour/partner and other applicable legal obligations before public launch.
+
+## 10. Pilot scorecard
+
+Review these metrics weekly:
+- Completed orders.
+- Successful delivery percentage.
+- Merchant acceptance percentage.
+- Cancellation, refund and failed-delivery rates.
+- Median time from order to delivery.
+- Repeat customer percentage.
+- Active merchants and orders per merchant.
+- Delivery cost per completed order.
+- Gross contribution per order.
+- Customer and merchant support feedback.
+
+Set numeric launch/expansion thresholds after baseline testing; do not invent targets before actual costs and fulfilment data are known.
+
+## 11. Immediate next steps
+
+1. Identify 2–3 Chennai neighbourhoods where merchant onboarding and operations can be managed.
+2. Interview at least 10 potential merchants and a small group of likely customers.
+3. Choose the first category and fulfilment model.
+4. Map the initial service boundary and practical delivery routes.
+5. Convert the validated journeys into screens and database/API requirements.
+6. Build the smallest end-to-end working order flow.
+7. Test internally, then with a closed group before public launch.
+
+## Current status
+
+This is a planning document. No merchants, delivery partners, payment provider, launch locality or public launch date have been confirmed.
