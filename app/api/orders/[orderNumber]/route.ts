@@ -13,6 +13,7 @@ export async function GET(_request:NextRequest,{params}:{params:Promise<{orderNu
  if(process.env.NODE_ENV==="production"&&process.env.DEMO_MODE==="true")return NextResponse.json({error:"Demo mode is disabled in production."},{status:503});
  if(process.env.DEMO_MODE==="true")return NextResponse.json({error:"Database mode is required for order tracking."},{status:503});
  try{
+  const throttle=await checkRateLimit("order-track",requestIdentity(_request)+":"+orderNumber,30,60000);if(!throttle.allowed)return NextResponse.json({error:"Too many tracking attempts. Try again shortly."},{status:429});
   const order=await prisma.order.findFirst({where:{orderNumber,trackingToken:hashToken(token)},include:{restaurant:true,events:{orderBy:{createdAt:"asc"}}}});
   if(!order)return NextResponse.json({error:"Order not found."},{status:404});
   return NextResponse.json({order:{orderNumber:order.orderNumber,status:order.status,restaurant:order.restaurant.name,totalPaise:order.totalPaise,createdAt:order.createdAt,events:order.events.map(e=>({status:e.status,createdAt:e.createdAt}))}});
