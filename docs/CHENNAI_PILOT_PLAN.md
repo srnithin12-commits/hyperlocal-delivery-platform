@@ -2,14 +2,14 @@
 
 ## Objective
 
-Validate a neighbourhood commerce and delivery service in Chennai before investing in a city-wide rollout. The first release should prove that customers can discover nearby independent merchants, place an order and receive it reliably—and that merchants and delivery partners can operate the workflow without excessive manual effort.
+Validate a restaurant discovery and food delivery service in Chennai before investing in a city-wide rollout. The first release should prove that customers can discover nearby restaurants, place a food order and receive it reliably—and that restaurants and delivery partners can operate the workflow without excessive manual effort.
 
 ## 1. Launch geography
 
 **Selected pilot locality: Anna Nagar, Chennai.** The initial launch should cover a compact pocket of Anna Nagar, not the entire neighbourhood or Chennai city-wide. The exact streets and service boundary still need on-ground validation.
 
 Score candidate merchant clusters within Anna Nagar against:
-- Number and variety of interested independent merchants within a short radius.
+- Number and variety of interested restaurants within a short radius.
 - Concentration of likely repeat-use customers.
 - Practical pickup and drop-off routes at the intended operating hours.
 - Availability of delivery partners.
@@ -18,23 +18,22 @@ Score candidate merchant clusters within Anna Nagar against:
 
 Use roughly 2–3 km around the selected Anna Nagar merchant cluster as an initial radius hypothesis, then adjust based on real travel times and service capacity. This is not a customer-facing promise. The locality is selected; the exact launch pocket and boundary remain subject to merchant and route validation.
 
-## 2. First category
+## 2. Category: restaurants only
 
-Start with one category or a tightly controlled group of everyday-needs merchants. A practical starting hypothesis is neighbourhood grocery and general stores, subject to merchant interviews and fulfilment feasibility.
+The MVP will list restaurants serving prepared food only. Groceries, general retail, pharmacies and other non-restaurant categories are out of scope.
 
-Choose the category that offers:
-- Frequent or repeat customer need.
-- A manageable catalogue and stock process.
-- Merchants willing to update availability and accept digital orders.
-- Low complexity for packing, substitutions and delivery.
-- Enough local supply to make the app useful.
+Prioritise restaurants that:
+- Have a manageable menu and can keep prices and availability current.
+- Can accept digital orders and confirm preparation times.
+- Are willing to follow a clear packing and handover process.
+- Have sufficient local demand and fit the pilot delivery radius.
 
-Avoid launching every category at once. Do not include medicines, alcohol or other regulated categories until licensing and compliance requirements have been reviewed.
+Start with one restaurant per customer order. Multi-restaurant carts, table reservations and dine-in bookings are deferred.
 
 ## 3. Initial pilot size
 
 Planning targets for the first controlled pilot:
-- 10–15 participating merchants.
+- 10–15 participating restaurants.
 - One locality and a limited service boundary.
 - A small, scheduled delivery roster.
 - A closed group of test customers before public launch.
@@ -56,7 +55,7 @@ These are targets to validate, not promises or current partnerships.
 10. Delivery partner confirms pickup and delivery.
 11. Customer sees the final status and can contact support if needed.
 
-## 5. Merchant workflow
+## 5. Restaurant workflow
 
 - Operations verifies and onboards each merchant.
 - Merchant maintains store hours, catalogue, prices and availability.
@@ -69,7 +68,7 @@ For the earliest pilot, operations may help merchants update catalogues and mana
 
 ## 6. Delivery model
 
-Begin with admin-assisted dispatch rather than complex automatic rider matching.
+Begin with admin-assisted dispatch rather than complex automatic rider matching. Delivery partners collect prepared food from restaurants and hand it to customers; record pickup and delivery timestamps and define a clear handover process.
 
 Minimum delivery statuses:
 - Assigned
@@ -97,7 +96,7 @@ Record timestamps for each status. Do not expose a live map or promise an exact 
 
 ### Do not build yet
 - City-wide coverage.
-- 10-minute delivery promises.
+- 10-minute delivery promises.\n- Grocery, retail and non-restaurant categories.\n- Multi-restaurant carts and table reservations.
 - Complex promotions, subscriptions or loyalty.
 - AI recommendations.
 - Automated fleet optimisation.
@@ -108,7 +107,7 @@ Record timestamps for each status. Do not expose a live map or promise an exact 
 ## 8. Technology direction
 
 Use a mobile-first web/PWA approach for the first pilot:
-- Next.js + TypeScript for customer and merchant/admin interfaces.
+- Next.js + TypeScript for customer and restaurant/admin interfaces.
 - A mobile-first delivery partner interface.
 - Node.js + TypeScript backend.
 - PostgreSQL database with Prisma.
@@ -156,4 +155,4 @@ Set numeric launch/expansion thresholds after baseline testing; do not invent ta
 
 ## Current status
 
-This is a planning document. Anna Nagar is the selected pilot locality. No merchants, delivery partners, payment provider, exact service boundary or public launch date have been confirmed.
+This is a planning document. Anna Nagar is the selected pilot locality. The MVP category is restaurants only. No restaurant partners, delivery partners, payment provider, exact service boundary or public launch date have been confirmed.
