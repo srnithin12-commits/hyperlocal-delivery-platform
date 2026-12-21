@@ -4,7 +4,7 @@ import {z} from "zod";
 import {prisma} from "@/lib/prisma";
 import {requireRole} from "@/lib/auth";
 import {isSameOrigin} from "@/lib/request-security";
-const body=z.object({name:z.string().trim().min(2).max(80),email:z.string().trim().email().max(190),phone:z.string().regex(/^[6-9]\\d{9}$/),password:z.string().min(16).max(72),role:z.enum(["RESTAURANT","DELIVERY"]),restaurantId:z.string().optional()});
+const body=z.object({name:z.string().trim().min(2).max(80),email:z.string().trim().email().max(190),phone:z.string().regex(/^[6-9]\d{9}$/),password:z.string().min(16).max(72),role:z.enum(["RESTAURANT","DELIVERY"]),restaurantId:z.string().optional()});
 export async function POST(req:NextRequest){
  if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
  const admin=await requireRole(["ADMIN"]);if(!admin)return NextResponse.json({error:"Admin access required."},{status:401});
