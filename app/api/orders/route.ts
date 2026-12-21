@@ -1,12 +1,12 @@
 import {NextRequest,NextResponse} from "next/server";
-import {randomBytes} from "node:crypto";
+import {randomBytes,randomInt} from "node:crypto";
 import {z} from "zod";
 import {prisma} from "@/lib/prisma";
 import {getCurrentUser,hashToken} from "@/lib/auth";
 import {checkRateLimit} from "@/lib/rate-limit";
 import {isSameOrigin} from "@/lib/request-security";
 const schema=z.object({restaurantId:z.string().min(1),deliveryAddress:z.string().trim().min(8).max(500),items:z.array(z.object({menuItemId:z.string().min(1),quantity:z.number().int().min(1).max(20)})).min(1).max(30)});
-const fee=3000;const orderNo=()=>"NE"+Date.now().toString().slice(-8);const newTrackingToken=()=>randomBytes(32).toString("hex");
+const fee=3000;const orderNo=()=>"NE"+randomInt(0,100000000).toString().padStart(8,"0");const newTrackingToken=()=>randomBytes(32).toString("hex");
 export async function POST(req:NextRequest){
  if(process.env.NODE_ENV==="production"&&process.env.DEMO_MODE==="true")return NextResponse.json({error:"Demo mode is disabled in production."},{status:503});
  if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
