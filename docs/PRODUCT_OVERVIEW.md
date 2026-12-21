@@ -2,9 +2,10 @@
 
 ## First market
 
-**Chennai, Tamil Nadu, India.**
+**Chennai, Tamil Nadu, India.**  
+**Initial pilot locality: Anna Nagar.**
 
-The first launch will cover one compact neighbourhood selected through merchant density, delivery feasibility and access to local customers. Chennai is the pilot city; the precise locality will be chosen after on-ground validation.
+The first launch will cover a compact pocket of Anna Nagar selected through merchant density, delivery feasibility and access to likely repeat customers. We will not assume the whole of Anna Nagar is serviceable. The exact boundary will be confirmed after on-ground validation.
 
 ## Problem to solve
 
@@ -17,7 +18,7 @@ Create a neighbourhood commerce platform that makes nearby independent stores ea
 ## Primary user groups
 
 ### Customers
-- Enter or confirm a Chennai delivery address.
+- Enter or confirm an Anna Nagar delivery address.
 - See only stores that serve that address.
 - Browse products, prices and availability.
 - Add items to a cart and place an order.
@@ -48,7 +49,7 @@ Create a neighbourhood commerce platform that makes nearby independent stores ea
 ### Must have
 - Phone-number-based account access with secure authentication.
 - Address capture and serviceability check.
-- Merchant/store listing for the pilot zone.
+- Merchant/store listing for the Anna Nagar pilot zone.
 - Product catalogue with price and availability.
 - Cart and server-side order validation.
 - Order placement and clear order status stages.
@@ -78,7 +79,7 @@ Create a neighbourhood commerce platform that makes nearby independent stores ea
 
 ## Pilot assumptions to validate
 
-- One neighbourhood and an initial operating radius around 2–3 km.
+- One compact Anna Nagar merchant cluster, with an initial operating radius around 2–3 km as a hypothesis—not a guaranteed service boundary.
 - Approximately 10–15 participating merchants for a controlled first trial.
 - One initial category or a tightly limited set of everyday-needs categories.
 - A small delivery roster with a human-supported dispatch process.
@@ -88,7 +89,7 @@ These are starting assumptions for planning, not final commitments.
 
 ## Key product decisions still open
 
-- Which Chennai neighbourhood should be selected?
+- Which exact streets or pocket of Anna Nagar have the strongest merchant cluster and practical delivery routes?
 - Which category has enough merchant interest and repeat customer demand?
 - Will delivery be fulfilled by platform partners, merchants, or a hybrid model?
 - What delivery windows and service radius are operationally realistic?
