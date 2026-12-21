@@ -19,7 +19,7 @@ This is a working-code foundation, not a production-ready or publicly launched f
 - Database mode requires PostgreSQL, migrations and seed data.
 - Authentication and role-based authorisation are not implemented. Merchant and delivery APIs intentionally return 401 until secure access controls are built.
 - Admin page is informational only and has no admin actions.
-- Payment gateway, UPI, refunds, maps, address geocoding, address serviceability, SMS/WhatsApp notifications and live rider location are not integrated.\n- Customer order status lookup is basic; secure customer ownership verification is still required before showing personal order details.
+- Payment gateway, UPI, refunds, maps, address geocoding, address serviceability, SMS/WhatsApp notifications and live rider location are not integrated.\n- Customer order status lookup uses a private random tracking token; rate limiting and a production-grade customer account/ownership flow are still required.
 - Demo delivery fee is a sample value only.
 - Sample restaurants and dishes are fictional. They are not real merchant partners or offers.
 - No delivery ETA or customer-facing service boundary is promised.
