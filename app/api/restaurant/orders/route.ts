@@ -21,9 +21,11 @@ export async function PATCH(req:NextRequest){
  const allowed:Record<string,string[]>={PLACED:["ACCEPTED","REJECTED"],ACCEPTED:["PREPARING"],PREPARING:["READY_FOR_PICKUP"]};
  if(!allowed[order.status]?.includes(parsed.data.status))return NextResponse.json({error:"This order status change is not allowed."},{status:409});
  const updated=await prisma.$transaction(async tx=>{
-  const next=await tx.order.update({where:{id:order.id},data:{status:parsed.data.status}});
+  const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,restaurantId:{in:memberships.map(x=>x.restaurantId)}},data:{status:parsed.data.status}});
+  if(changed.count!==1)return null;
   await tx.orderStatusEvent.create({data:{orderId:order.id,status:parsed.data.status,note:parsed.data.note||"Restaurant updated order"}});
-  return next;
+  return tx.order.findUnique({where:{id:order.id}});
  });
+ if(!updated)return NextResponse.json({error:"Order changed elsewhere. Refresh and try again."},{status:409});
  return NextResponse.json({order:{id:updated.id,orderNumber:updated.orderNumber,status:updated.status}});
 }
