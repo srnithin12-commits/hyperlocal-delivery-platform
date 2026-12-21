@@ -1,15 +1,5 @@
 # Backend API
 
-Planned API and business logic for the platform.
+The first API implementation lives in the root Next.js application under app/api. It currently provides restaurant catalogue, test order creation and basic order-number status lookup.
 
-Initial modules:
-- Authentication and role-based access.
-- Customers, merchants and stores.
-- Product catalogue and availability.
-- Cart validation and order management.
-- Delivery assignments and status history.
-- Notifications and support events.
-
-Planned stack: Node.js + TypeScript. PostgreSQL and Prisma are the proposed data layer.
-
-Implementation has not started yet.
+Merchant and delivery endpoints return 401 until authentication and role/assignment permissions are implemented. Do not expose those workflows publicly yet.
