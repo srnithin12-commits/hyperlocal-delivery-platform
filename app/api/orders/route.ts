@@ -10,7 +10,9 @@ const fee=3000;const orderNo=()=>"NE"+Date.now().toString().slice(-8);const newT
 export async function POST(req:NextRequest){
  if(process.env.NODE_ENV==="production"&&process.env.DEMO_MODE==="true")return NextResponse.json({error:"Demo mode is disabled in production."},{status:503});
  if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
- if(process.env.DEMO_MODE==="true")return NextResponse.json({error:"Database mode is required to place orders."},{status:503});\n const user=await getCurrentUser();if(!user||user.role!=="CUSTOMER")return NextResponse.json({error:"Sign in with a customer account before placing an order."},{status:401});\n const limit=await checkRateLimit("orders",user.id,5,600000);if(!limit.allowed)return NextResponse.json({error:"Order limit reached. Please wait before placing another order."},{status:429});
+ if(process.env.DEMO_MODE==="true")return NextResponse.json({error:"Database mode is required to place orders."},{status:503});
+ const user=await getCurrentUser();if(!user||user.role!=="CUSTOMER")return NextResponse.json({error:"Sign in with a customer account before placing an order."},{status:401});
+ const limit=await checkRateLimit("orders",user.id,5,600000);if(!limit.allowed)return NextResponse.json({error:"Order limit reached. Please wait before placing another order."},{status:429});
  const parsed=schema.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Please check your delivery address and selected dishes."},{status:400});
  const input=parsed.data;
  try{
