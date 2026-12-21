@@ -14,8 +14,8 @@ export async function GET(_request:NextRequest,{params}:{params:Promise<{orderNu
  if(process.env.DEMO_MODE==="true")return NextResponse.json({error:"Database mode is required for order tracking."},{status:503});
  try{
   const throttle=await checkRateLimit("order-track",requestIdentity(_request)+":"+orderNumber,30,60000);if(!throttle.allowed)return NextResponse.json({error:"Too many tracking attempts. Try again shortly."},{status:429});
-  const order=await prisma.order.findFirst({where:{orderNumber,trackingToken:hashToken(token)},include:{restaurant:true,events:{orderBy:{createdAt:"asc"}}}});
+  const order=await prisma.order.findFirst({where:{orderNumber,trackingToken:hashToken(token)},include:{restaurant:true,events:{orderBy:{createdAt:"asc"}},delivery:true}});
   if(!order)return NextResponse.json({error:"Order not found."},{status:404});
-  return NextResponse.json({order:{orderNumber:order.orderNumber,status:order.status,restaurant:order.restaurant.name,totalPaise:order.totalPaise,createdAt:order.createdAt,events:order.events.map(e=>({status:e.status,createdAt:e.createdAt}))}});
+  return NextResponse.json({order:{orderNumber:order.orderNumber,status:order.status,restaurant:order.restaurant.name,totalPaise:order.totalPaise,createdAt:order.createdAt,events:order.events.map(e=>({status:e.status,createdAt:e.createdAt})),deliveryLocation:order.delivery?.latitude!=null&&order.delivery?.longitude!=null?{latitude:order.delivery.latitude,longitude:order.delivery.longitude,updatedAt:order.delivery.locationUpdatedAt}:null}});
  }catch{return NextResponse.json({error:"Could not retrieve order status."},{status:503});}
 }
