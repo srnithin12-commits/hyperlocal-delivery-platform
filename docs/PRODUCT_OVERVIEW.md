@@ -1,112 +1,135 @@
 # Product overview
 
-## First market
+## First market and category
 
-**Chennai, Tamil Nadu, India.**  
-**Initial pilot locality: Anna Nagar.**
+**City:** Chennai, Tamil Nadu, India.  
+**Initial pilot locality:** Anna Nagar.  
+**Initial category:** Restaurants and prepared food only.
 
-The first launch will cover a compact pocket of Anna Nagar selected through merchant density, delivery feasibility and access to likely repeat customers. We will not assume the whole of Anna Nagar is serviceable. The exact boundary will be confirmed after on-ground validation.
+The first launch will cover a compact pocket of Anna Nagar selected through restaurant density, delivery feasibility and access to likely repeat customers. We will not assume the whole of Anna Nagar is serviceable. The exact boundary will be confirmed after on-ground validation.
 
 ## Problem to solve
 
-Customers may want to discover and order from trusted independent businesses close to home. Smaller neighbourhood merchants may not have simple digital tools to display their products, receive orders and coordinate delivery.
+Customers want a convenient way to discover and order from trusted nearby restaurants. Independent neighbourhood restaurants may need a simple digital channel to display menus, receive orders and coordinate delivery.
 
 ## Product direction
 
-Create a neighbourhood commerce platform that makes nearby independent stores easier to discover and order from. The platform should help local merchants participate without requiring them to build their own apps.
+Build a restaurant-first local discovery and food delivery platform. The first version is exclusively for restaurant meals—not groceries, general retail, pharmacies or every local shop. The aim is to make nearby independent restaurants easier to discover and order from.
 
 ## Primary user groups
 
 ### Customers
 - Enter or confirm an Anna Nagar delivery address.
-- See only stores that serve that address.
-- Browse products, prices and availability.
-- Add items to a cart and place an order.
-- Choose an available payment method.
-- Follow order status and contact support.
+- See only restaurants that serve that address and are currently accepting orders.
+- Browse menus, item descriptions, prices and availability.
+- Select supported options such as size, spice level or add-ons where configured.
+- Add items from one restaurant to the cart.
+- Review item total, taxes/charges and delivery fee before checkout.
+- Place an order and follow its status.
+- Contact support about an order.
 
-### Merchants
-- Create and maintain a store profile.
-- Add products, prices and availability.
+### Restaurants
+- Create and maintain a restaurant profile.
+- Set opening hours and temporary availability.
+- Add menu categories, dishes, descriptions, prices and photos.
+- Mark dishes available or unavailable.
+- Configure supported add-ons or variants.
 - Accept or reject incoming orders.
-- Update preparation status.
+- Update preparation status and mark orders ready for pickup.
 - View basic order history.
 
 ### Delivery partners
-- View assigned deliveries.
-- See pickup and drop-off details needed for the assignment.
-- Update pickup and delivery status.
+- View assigned restaurant deliveries.
+- See restaurant pickup and customer drop-off details needed for the assignment.
+- Update accepted, picked-up and delivered statuses.
 - Report a delivery issue.
 
 ### Operations administrator
-- Approve and onboard merchants.
-- Configure the pilot service area and operating hours.
-- Monitor orders and resolve exceptions.
-- Manage basic platform configuration and support.
+- Verify and onboard restaurants.
+- Configure the Anna Nagar pilot service area and operating hours.
+- Monitor orders and help assign delivery partners.
+- Resolve cancellations, delays, failed deliveries and customer support issues.
+- Manage basic platform configuration and maintain an audit trail.
 
 ## MVP scope
 
 ### Must have
 - Phone-number-based account access with secure authentication.
-- Address capture and serviceability check.
-- Merchant/store listing for the Anna Nagar pilot zone.
-- Product catalogue with price and availability.
-- Cart and server-side order validation.
+- Customer address capture and serviceability check.
+- Restaurant listing for the Anna Nagar pilot zone.
+- Restaurant profile, opening hours and menu catalogue.
+- Dish price and availability.
+- Basic dish variants/add-ons only where needed by pilot restaurants.
+- Single-restaurant cart and checkout.
+- Server-side validation of menu prices, availability, fees and serviceability.
 - Order placement and clear order status stages.
-- Merchant order acceptance and preparation updates.
+- Restaurant order acceptance/rejection and preparation updates.
 - Manual or admin-assisted delivery assignment.
 - Delivery partner pickup and delivery updates.
-- Basic admin order monitoring and support contact.
+- Basic admin order monitoring and customer support contact.
 - Basic notifications for important order changes.
 
 ### Defer until after pilot
+- Groceries, convenience retail, pharmacies and other non-restaurant categories.
 - Multiple cities and large delivery zones.
 - Ten-minute or guaranteed ultra-fast delivery.
+- Multi-restaurant carts.
+- Table reservations, dine-in booking and restaurant POS integrations.
 - Subscriptions, loyalty points and complex promotions.
 - AI recommendations and dynamic pricing.
 - Automated fleet optimisation and advanced rider tracking.
 - Dedicated native apps, unless pilot feedback justifies them.
-- Regulated categories until legal and operational checks are complete.
 
-## Chennai-specific product considerations
+## Restaurant-specific operating considerations
+
+- Restaurant opening hours and live order acceptance must control whether a restaurant is shown as orderable.
+- Show clear menu prices and any applicable charges before payment.
+- Capture preparation estimates from the restaurant; combine them with realistic delivery estimates.
+- Support unavailable dishes and a clear customer-approved substitution or cancellation process.
+- Record restaurant acceptance and preparation timestamps.
+- Provide clear cancellation, refund and failed-delivery handling.
+- Encourage appropriate food packaging and safe handover practices; operational and legal requirements must be reviewed before launch.
+
+## Chennai and India-specific considerations
 
 - Display all prices and fees in Indian rupees (INR).
-- Plan for UPI and other India-supported payment methods, subject to payment-provider onboarding and testing; consider cash on delivery only with clear reconciliation controls.
-- Make the customer and delivery interfaces easy to use on lower-cost Android phones and variable mobile connections.
-- Keep the interface English-first initially; validate demand for Tamil language support with pilot users.
-- Make delivery promises based on real operating capacity, traffic, distance and merchant preparation time.
-- Collect only the location and personal information needed to fulfil and support an order.
+- Plan for UPI and other India-supported payment methods, subject to payment-provider onboarding and testing; cash on delivery, if offered, needs clear reconciliation controls.
+- Make customer and delivery interfaces easy to use on lower-cost Android phones and variable mobile connections.
+- Keep the interface English-first initially; validate demand for Tamil language support with pilot users and restaurant staff.
+- Make delivery promises based on real operating capacity, traffic, restaurant preparation time and distance.
+- Collect only the personal and location information needed to fulfil and support an order.
 
 ## Pilot assumptions to validate
 
-- One compact Anna Nagar merchant cluster, with an initial operating radius around 2–3 km as a hypothesis—not a guaranteed service boundary.
-- Approximately 10–15 participating merchants for a controlled first trial.
-- One initial category or a tightly limited set of everyday-needs categories.
+- One compact Anna Nagar restaurant cluster, with an initial operating radius around 2–3 km as a hypothesis—not a guaranteed service boundary.
+- Approximately 10–15 participating restaurants for a controlled first trial.
+- One restaurant per order.
 - A small delivery roster with a human-supported dispatch process.
-- Clear merchant operating hours, order cut-off rules and customer support ownership.
+- Clear restaurant operating hours, order cut-off rules and customer support ownership.
 
 These are starting assumptions for planning, not final commitments.
 
 ## Key product decisions still open
 
-- Which exact streets or pocket of Anna Nagar have the strongest merchant cluster and practical delivery routes?
-- Which category has enough merchant interest and repeat customer demand?
-- Will delivery be fulfilled by platform partners, merchants, or a hybrid model?
+- Which exact streets or pocket of Anna Nagar have the strongest restaurant cluster and practical delivery routes?
+- Which restaurant types and cuisines are most interested and likely to generate repeat orders?
+- Will delivery be fulfilled by platform partners, restaurants, or a hybrid model?
 - What delivery windows and service radius are operationally realistic?
-- What merchant commission, customer delivery fee and minimum order value are sustainable?
-- What is the process for substitutions, cancellations, refunds, failed delivery and complaints?
+- What restaurant commission, customer delivery fee and minimum order value are sustainable?
+- What is the process for unavailable dishes, substitutions, cancellations, refunds, failed delivery and complaints?
 - Which payment provider and mapping provider meet the business, cost and compliance requirements?
 
 ## Success measures
 
 Track the pilot weekly:
 - Orders successfully delivered.
-- Merchant acceptance rate.
+- Restaurant acceptance rate.
 - Order cancellation and refund rate.
-- Time from order placement to delivery.
+- Time from order placement to restaurant acceptance.
+- Preparation time and total delivery time.
 - Repeat customer rate.
-- Active merchants and orders per merchant.
+- Active restaurants and orders per restaurant.
 - Delivery cost per completed order.
-- Customer and merchant feedback.
+- Customer and restaurant feedback.
 
-Do not expand the service area until order fulfilment and unit economics are understood.
+Do not expand the service area or category until order fulfilment and unit economics are understood.
