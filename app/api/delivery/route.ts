@@ -1,4 +1,26 @@
-import {NextResponse} from "next/server";
-// Intentionally locked until verified delivery-partner identity and assignment ownership are implemented.
-export async function GET(){return NextResponse.json({error:"Delivery partner authentication is not enabled."},{status:401});}
-export async function PATCH(){return NextResponse.json({error:"Delivery partner authentication is not enabled."},{status:401});}
+import {NextRequest,NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {requireRole} from "@/lib/auth";
+import {isSameOrigin} from "@/lib/request-security";
+export async function GET(){
+ const user=await requireRole(["DELIVERY","ADMIN"]);if(!user)return NextResponse.json({error:"Delivery partner account required."},{status:401});
+ const deliveries=await prisma.deliveryAssignment.findMany({where:user.role==="ADMIN"?{}:{assignedUserId:user.id},include:{order:{include:{restaurant:{select:{name:true,address:true}},items:true}}},orderBy:{assignedAt:"desc"},take:100});
+ return NextResponse.json({deliveries});
+}
+const body=z.object({orderId:z.string().min(1),status:z.enum(["PICKED_UP","DELIVERED"]),note:z.string().trim().max(300).optional()});
+export async function PATCH(req:NextRequest){
+ if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
+ const user=await requireRole(["DELIVERY","ADMIN"]);if(!user)return NextResponse.json({error:"Delivery partner account required."},{status:401});
+ const parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Invalid delivery update."},{status:400});
+ const assignment=await prisma.deliveryAssignment.findFirst({where:{orderId:parsed.data.orderId,...(user.role==="ADMIN"?{}:{assignedUserId:user.id})},include:{order:true}});
+ if(!assignment)return NextResponse.json({error:"Delivery assignment not found."},{status:404});
+ const expected=parsed.data.status==="PICKED_UP"?"READY_FOR_PICKUP":"PICKED_UP";
+ if(assignment.order.status!==expected)return NextResponse.json({error:"This delivery status change is not allowed."},{status:409});
+ await prisma.$transaction(async tx=>{
+  await tx.order.update({where:{id:assignment.orderId},data:{status:parsed.data.status}});
+  await tx.orderStatusEvent.create({data:{orderId:assignment.orderId,status:parsed.data.status,note:parsed.data.note||"Delivery partner updated status"}});
+  await tx.deliveryAssignment.update({where:{id:assignment.id},data:parsed.data.status==="PICKED_UP"?{pickedUpAt:new Date(),statusNote:parsed.data.note}:{deliveredAt:new Date(),statusNote:parsed.data.note}});
+ });
+ return NextResponse.json({ok:true,status:parsed.data.status});
+}
