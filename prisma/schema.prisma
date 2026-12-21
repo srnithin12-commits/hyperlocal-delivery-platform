@@ -25,6 +25,13 @@ enum OrderStatus {
   CANCELLED
 }
 
+model AuthRateLimit {
+  key String @id
+  count Int @default(0)
+  resetAt DateTime
+  updatedAt DateTime @updatedAt
+}
+
 model Restaurant {
   id String @id @default(cuid())
   name String
