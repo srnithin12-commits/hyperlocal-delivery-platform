@@ -36,9 +36,9 @@ Next.js, React, TypeScript, Prisma and PostgreSQL. Demo mode is available withou
 
 ## Current development status
 
-The initial application foundation and data model have been committed. This is not a production-ready or publicly launched platform. Authentication, role-based permissions, payment processing, mapping, notifications, real delivery assignment and hosting are not yet configured. Merchant and delivery APIs are intentionally locked until authentication is implemented.
+The initial application foundation and data model have been committed. This is not a production-ready or publicly launched platform. Customer authentication, database-backed sessions, role-scoped merchant/delivery APIs, staff provisioning, order validation, private tracking tokens and database rate limiting are now in the code. Payment processing, email/phone verification, mapping, notifications, backups, migration history and hosting are not yet configured. Merchant and delivery APIs are intentionally locked until authentication is implemented.
 
-See docs/IMPLEMENTATION_STATUS.md for setup steps and launch blockers. See docs/PRODUCT_OVERVIEW.md and docs/CHENNAI_PILOT_PLAN.md for product scope and pilot assumptions.
+See docs/IMPLEMENTATION_STATUS.md and docs/SECURITY_AND_DEPLOYMENT.md for setup steps, security controls and launch blockers. See docs/PRODUCT_OVERVIEW.md and docs/CHENNAI_PILOT_PLAN.md for product scope and pilot assumptions.
 
 ## Security
 
