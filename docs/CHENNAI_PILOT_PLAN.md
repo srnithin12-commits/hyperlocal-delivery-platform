@@ -28,7 +28,7 @@ Prioritise restaurants that:
 - Are willing to follow a clear packing and handover process.
 - Have sufficient local demand and fit the pilot delivery radius.
 
-Start with one restaurant per customer order. Multi-restaurant carts, table reservations and dine-in bookings are deferred.
+ **LOCKED MVP DECISION:** Start with one restaurant per customer order. A cart cannot contain items from multiple restaurants; customers place separate orders for separate restaurants. Multi-restaurant carts, table reservations and dine-in bookings are deferred until after the pilot.
 
 ## 3. Initial pilot size
 
