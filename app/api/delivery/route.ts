@@ -17,10 +17,13 @@ export async function PATCH(req:NextRequest){
  if(!assignment)return NextResponse.json({error:"Delivery assignment not found."},{status:404});
  const expected=parsed.data.status==="PICKED_UP"?"READY_FOR_PICKUP":"PICKED_UP";
  if(assignment.order.status!==expected)return NextResponse.json({error:"This delivery status change is not allowed."},{status:409});
- await prisma.$transaction(async tx=>{
-  await tx.order.update({where:{id:assignment.orderId},data:{status:parsed.data.status}});
+ const changed=await prisma.$transaction(async tx=>{
+  const result=await tx.order.updateMany({where:{id:assignment.orderId,status:expected},data:{status:parsed.data.status}});
+  if(result.count!==1)return false;
   await tx.orderStatusEvent.create({data:{orderId:assignment.orderId,status:parsed.data.status,note:parsed.data.note||"Delivery partner updated status"}});
   await tx.deliveryAssignment.update({where:{id:assignment.id},data:parsed.data.status==="PICKED_UP"?{pickedUpAt:new Date(),statusNote:parsed.data.note}:{deliveredAt:new Date(),statusNote:parsed.data.note}});
+  return true;
  });
+ if(!changed)return NextResponse.json({error:"Delivery status changed elsewhere. Refresh and try again."},{status:409});
  return NextResponse.json({ok:true,status:parsed.data.status});
 }
