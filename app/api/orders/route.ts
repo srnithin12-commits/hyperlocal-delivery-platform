@@ -20,7 +20,7 @@ export async function POST(req:NextRequest){
   if(!restaurant)return NextResponse.json({error:"Restaurant not accepting orders."},{status:409});
   const menu=await prisma.menuItem.findMany({where:{id:{in:input.items.map(i=>i.menuItemId)},restaurantId:restaurant.id,isAvailable:true}});
   if(menu.length!==new Set(input.items.map(i=>i.menuItemId)).size||menu.length!==input.items.length)return NextResponse.json({error:"A dish is unavailable or belongs to another restaurant."},{status:409});
-  const byId=new Map(menu.map(i=>[i.id,i]));const subtotal=input.items.reduce((sum,line)=>sum+byId.get(line.menuItemId)!.pricePaise*line.quantity,0);
+  const byId=new Map(menu.map(i=>[i.id,i] as const));const subtotal=input.items.reduce((sum,line)=>sum+byId.get(line.menuItemId)!.pricePaise*line.quantity,0);
   const token=newTrackingToken();const order=await prisma.order.create({data:{orderNumber:orderNo(),trackingToken:hashToken(token),restaurantId:restaurant.id,customerId:user.id,customerName:user.name,customerPhone:user.phone,deliveryAddress:input.deliveryAddress,subtotalPaise:subtotal,deliveryFeePaise:fee,totalPaise:subtotal+fee,items:{create:input.items.map(line=>({menuItemId:line.menuItemId,itemName:byId.get(line.menuItemId)!.name,unitPricePaise:byId.get(line.menuItemId)!.pricePaise,quantity:line.quantity}))},events:{create:{status:"PLACED",note:"Order placed"}}}});
   return NextResponse.json({order:{orderNumber:order.orderNumber,trackingToken:token,status:order.status,subtotalPaise:order.subtotalPaise,deliveryFeePaise:order.deliveryFeePaise,totalPaise:order.totalPaise,createdAt:order.createdAt}},{status:201});
  }catch{return NextResponse.json({error:"Could not save order. Please try again."},{status:503});}
