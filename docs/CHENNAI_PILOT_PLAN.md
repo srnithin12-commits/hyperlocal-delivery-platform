@@ -6,9 +6,9 @@ Validate a neighbourhood commerce and delivery service in Chennai before investi
 
 ## 1. Launch geography
 
-Do not launch across all of Chennai at once. Compare a small shortlist of candidate neighbourhoods and select one compact, contiguous service zone.
+**Selected pilot locality: Anna Nagar, Chennai.** The initial launch should cover a compact pocket of Anna Nagar, not the entire neighbourhood or Chennai city-wide. The exact streets and service boundary still need on-ground validation.
 
-Score each candidate locality against:
+Score candidate merchant clusters within Anna Nagar against:
 - Number and variety of interested independent merchants within a short radius.
 - Concentration of likely repeat-use customers.
 - Practical pickup and drop-off routes at the intended operating hours.
@@ -16,9 +16,7 @@ Score each candidate locality against:
 - Ease of founder/operator access for onboarding and resolving issues.
 - Competition and customer alternatives.
 
-Set an initial operating radius of roughly 2–3 km around the selected merchant cluster, then adjust based on real travel times and service capacity. The radius is a planning assumption, not a customer-facing promise.
-
-**Locality decision: pending field validation.** Candidate areas should be selected after understanding where the founder can recruit merchants and supervise the first deliveries. Do not commit to a neighbourhood based on assumptions alone.
+Use roughly 2–3 km around the selected Anna Nagar merchant cluster as an initial radius hypothesis, then adjust based on real travel times and service capacity. This is not a customer-facing promise. The locality is selected; the exact launch pocket and boundary remain subject to merchant and route validation.
 
 ## 2. First category
 
@@ -148,7 +146,7 @@ Set numeric launch/expansion thresholds after baseline testing; do not invent ta
 
 ## 11. Immediate next steps
 
-1. Identify 2–3 Chennai neighbourhoods where merchant onboarding and operations can be managed.
+1. Identify the strongest merchant cluster and practical delivery boundary within Anna Nagar.
 2. Interview at least 10 potential merchants and a small group of likely customers.
 3. Choose the first category and fulfilment model.
 4. Map the initial service boundary and practical delivery routes.
@@ -158,4 +156,4 @@ Set numeric launch/expansion thresholds after baseline testing; do not invent ta
 
 ## Current status
 
-This is a planning document. No merchants, delivery partners, payment provider, launch locality or public launch date have been confirmed.
+This is a planning document. Anna Nagar is the selected pilot locality. No merchants, delivery partners, payment provider, exact service boundary or public launch date have been confirmed.
