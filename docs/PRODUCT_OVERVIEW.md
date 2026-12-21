@@ -1,21 +1,28 @@
 # Product overview
 
+## First market
+
+**Chennai, Tamil Nadu, India.**
+
+The first launch will cover one compact neighbourhood selected through merchant density, delivery feasibility and access to local customers. Chennai is the pilot city; the precise locality will be chosen after on-ground validation.
+
 ## Problem to solve
 
-People often have to switch between different services to find nearby food, groceries and everyday items. Smaller neighbourhood businesses may also lack simple digital tools to reach customers and coordinate deliveries.
+Customers may want to discover and order from trusted independent businesses close to home. Smaller neighbourhood merchants may not have simple digital tools to display their products, receive orders and coordinate delivery.
 
 ## Product direction
 
-Create one local-commerce platform that helps customers discover participating businesses in their neighbourhood and place orders for delivery. The platform should help local merchants participate without requiring them to build their own apps.
+Create a neighbourhood commerce platform that makes nearby independent stores easier to discover and order from. The platform should help local merchants participate without requiring them to build their own apps.
 
 ## Primary user groups
 
 ### Customers
-- Set or confirm a delivery location.
-- Discover stores that serve that location.
-- Browse products and see clear prices and availability.
-- Place and track an order.
-- Contact support when an order has a problem.
+- Enter or confirm a Chennai delivery address.
+- See only stores that serve that address.
+- Browse products, prices and availability.
+- Add items to a cart and place an order.
+- Choose an available payment method.
+- Follow order status and contact support.
 
 ### Merchants
 - Create and maintain a store profile.
@@ -25,36 +32,80 @@ Create one local-commerce platform that helps customers discover participating b
 - View basic order history.
 
 ### Delivery partners
-- View delivery assignments.
-- See pickup and drop-off details relevant to the assignment.
+- View assigned deliveries.
+- See pickup and drop-off details needed for the assignment.
 - Update pickup and delivery status.
 - Report a delivery issue.
 
 ### Operations administrator
-- Review merchants and service areas.
+- Approve and onboard merchants.
+- Configure the pilot service area and operating hours.
 - Monitor orders and resolve exceptions.
-- Manage basic platform configuration.
+- Manage basic platform configuration and support.
 
-## MVP boundaries
+## MVP scope
 
-Start with one pilot locality, a small merchant group and a limited set of product categories. Prioritise the complete journey from store discovery to successful delivery.
+### Must have
+- Phone-number-based account access with secure authentication.
+- Address capture and serviceability check.
+- Merchant/store listing for the pilot zone.
+- Product catalogue with price and availability.
+- Cart and server-side order validation.
+- Order placement and clear order status stages.
+- Merchant order acceptance and preparation updates.
+- Manual or admin-assisted delivery assignment.
+- Delivery partner pickup and delivery updates.
+- Basic admin order monitoring and support contact.
+- Basic notifications for important order changes.
 
-Do not start with subscriptions, complex loyalty systems, AI recommendations, multi-city operations or a large fleet-management system. These can be evaluated after the basic model works.
+### Defer until after pilot
+- Multiple cities and large delivery zones.
+- Ten-minute or guaranteed ultra-fast delivery.
+- Subscriptions, loyalty points and complex promotions.
+- AI recommendations and dynamic pricing.
+- Automated fleet optimisation and advanced rider tracking.
+- Dedicated native apps, unless pilot feedback justifies them.
+- Regulated categories until legal and operational checks are complete.
 
-## Key product questions to validate
+## Chennai-specific product considerations
 
-- Which locality should be the first pilot?
-- Which merchant category should launch first?
-- Who will handle delivery: the merchant, the platform or a mix?
-- What delivery radius and operating hours are realistic?
-- What fees and merchant commissions are acceptable?
-- What customer support process will handle cancellations, refunds and missing items?
+- Display all prices and fees in Indian rupees (INR).
+- Plan for UPI and other India-supported payment methods, subject to payment-provider onboarding and testing; consider cash on delivery only with clear reconciliation controls.
+- Make the customer and delivery interfaces easy to use on lower-cost Android phones and variable mobile connections.
+- Keep the interface English-first initially; validate demand for Tamil language support with pilot users.
+- Make delivery promises based on real operating capacity, traffic, distance and merchant preparation time.
+- Collect only the location and personal information needed to fulfil and support an order.
+
+## Pilot assumptions to validate
+
+- One neighbourhood and an initial operating radius around 2–3 km.
+- Approximately 10–15 participating merchants for a controlled first trial.
+- One initial category or a tightly limited set of everyday-needs categories.
+- A small delivery roster with a human-supported dispatch process.
+- Clear merchant operating hours, order cut-off rules and customer support ownership.
+
+These are starting assumptions for planning, not final commitments.
+
+## Key product decisions still open
+
+- Which Chennai neighbourhood should be selected?
+- Which category has enough merchant interest and repeat customer demand?
+- Will delivery be fulfilled by platform partners, merchants, or a hybrid model?
+- What delivery windows and service radius are operationally realistic?
+- What merchant commission, customer delivery fee and minimum order value are sustainable?
+- What is the process for substitutions, cancellations, refunds, failed delivery and complaints?
+- Which payment provider and mapping provider meet the business, cost and compliance requirements?
 
 ## Success measures
 
-- Percentage of orders successfully delivered.
-- Time from order placement to delivery.
+Track the pilot weekly:
+- Orders successfully delivered.
+- Merchant acceptance rate.
 - Order cancellation and refund rate.
+- Time from order placement to delivery.
 - Repeat customer rate.
-- Active merchants and merchant order acceptance.
+- Active merchants and orders per merchant.
+- Delivery cost per completed order.
 - Customer and merchant feedback.
+
+Do not expand the service area until order fulfilment and unit economics are understood.
