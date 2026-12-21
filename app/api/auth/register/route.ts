@@ -5,7 +5,7 @@ import {prisma} from "@/lib/prisma";
 import {createSession,publicUser} from "@/lib/auth";
 import {isSameOrigin} from "@/lib/request-security";
 import {checkRateLimit,requestIdentity} from "@/lib/rate-limit";
-const body=z.object({name:z.string().trim().min(2).max(80),email:z.string().trim().email().max(190),phone:z.string().regex(/^[6-9]\\d{9}$/),password:z.string().min(12).max(72)});
+const body=z.object({name:z.string().trim().min(2).max(80),email:z.string().trim().email().max(190),phone:z.string().regex(/^[6-9]\d{9}$/),password:z.string().min(12).max(72)});
 export async function POST(req:NextRequest){
  if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
  const parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Enter a valid name, email, mobile number and password (at least 12 characters)."}, {status:400});
