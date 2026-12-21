@@ -10,7 +10,7 @@ export async function POST(req:NextRequest){
  if(!isSameOrigin(req))return NextResponse.json({error:"Request origin not allowed."},{status:403});
  const parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"Enter a valid name, email, mobile number and password (at least 12 characters)."}, {status:400});
  const data=parsed.data;
- try{const limit=await checkRateLimit("register",requestIdentity(req)+":"+data.email.toLowerCase(),4,3600000);if(!limit.allowed)return NextResponse.json({error:"Too many attempts. Please try again later."},{status:429});
+ try{const ipLimit=await checkRateLimit("register-ip",requestIdentity(req),20,3600000);const accountLimit=await checkRateLimit("register-account",data.email.toLowerCase(),4,3600000);if(!ipLimit.allowed||!accountLimit.allowed)return NextResponse.json({error:"Too many attempts. Please try again later."},{status:429});
   const existing=await prisma.user.findFirst({where:{OR:[{email:data.email.toLowerCase()},{phone:data.phone}]}});
   if(existing)return NextResponse.json({error:"An account with these details may already exist. Try signing in."},{status:409});
   const user=await prisma.user.create({data:{name:data.name,email:data.email.toLowerCase(),phone:data.phone,passwordHash:await bcrypt.hash(data.password,12),role:"CUSTOMER"}});
