@@ -1,32 +1,33 @@
-# Hyperlocal Delivery Platform
+# Hyperlocal Restaurant Delivery Platform
 
-A hyperlocal commerce and delivery platform connecting customers with independent neighbourhood businesses and delivery partners.
+A hyperlocal restaurant discovery and food delivery platform connecting customers with independent restaurants and delivery partners.
 
 **First pilot city: Chennai, Tamil Nadu, India.**  
-**Initial pilot locality: Anna Nagar, Chennai.**
+**Initial pilot locality: Anna Nagar, Chennai.**  
+**Initial business category: Restaurants only.**
 
-We will begin with a compact pocket of Anna Nagar—not the entire locality or Chennai city-wide. The exact service boundary will be set after checking merchant interest, customer demand and practical delivery routes.
+We will begin with a compact pocket of Anna Nagar—not the entire locality or Chennai city-wide. The exact service boundary will be set after checking restaurant interest, customer demand and practical delivery routes.
 
 ## Product vision
 
-Help people discover and order from trusted nearby businesses through one simple platform, while giving local merchants and delivery partners practical tools to manage orders. The product should create value for neighbourhood businesses rather than simply imitate a large delivery app.
+Help people discover and order food from trusted nearby restaurants through a simple platform, while giving independent restaurants and delivery partners practical tools to manage orders. The product should create value for neighbourhood restaurants rather than simply imitate a large food-delivery app.
 
-## Chennai MVP
+## Chennai restaurant MVP
 
-- Customer experience: enter a delivery address, discover serviceable nearby stores, browse products, place an order and follow its status.
-- Merchant dashboard: manage store details, products, prices, availability and incoming orders.
-- Delivery partner experience: view assigned deliveries and update pickup and delivery progress.
-- Operations: a simple admin view to onboard merchants, configure the pilot service area and resolve order issues.
-- Localisation: India-focused phone-number sign-in, INR pricing, UPI/card payment integration when approved, and English-first interface with Tamil support considered for the pilot.
+- Customer experience: enter a delivery address, discover serviceable restaurants, browse menus, customise dishes where supported, place an order and follow its status.
+- Restaurant dashboard: manage restaurant details, menu items, prices, availability, opening hours and incoming orders.
+- Delivery partner experience: view assigned food deliveries and update pickup and delivery progress.
+- Operations: a simple admin view to onboard restaurants, configure the pilot service area and resolve order issues.
+- Localisation: India-focused phone-number sign-in, INR pricing, payment methods subject to provider onboarding, and English-first interface with Tamil support considered for the pilot.
 
 ## MVP operating assumptions
 
-- Start in a compact Anna Nagar merchant cluster, initially testing around a 2–3 km operating radius; refine the boundary after route and merchant checks.
-- A small group of approximately 10–15 onboarded merchants for the first controlled trial.
-- Start with one manageable category or a tightly limited set of everyday-needs categories.
-- Use realistic delivery windows; do not promise 10-minute delivery.
-- Begin with a simple, human-supported dispatch process before building complex automated fleet allocation.
-- Exclude regulated or high-risk categories until applicable licensing, safety and operational requirements have been reviewed.
+- Start in a compact Anna Nagar restaurant cluster, initially testing around a 2–3 km operating radius; refine the boundary after route and restaurant checks.
+- A small group of approximately 10–15 onboarded restaurants for the first controlled trial.
+- One restaurant per customer order in the initial release.
+- Use realistic restaurant preparation and delivery estimates; do not promise 10-minute delivery.
+- Begin with simple, human-supported dispatch before building complex automated fleet allocation.
+- Focus on prepared food from restaurants. Do not include groceries, general retail, medicine or other non-restaurant categories in this MVP.
 
 These are planning targets, not existing commitments.
 
@@ -37,7 +38,7 @@ For the first usable version, favour mobile-friendly web apps (PWA-ready) over b
 | Area | Initial choice |
 |---|---|
 | Customer experience | Next.js, TypeScript, mobile-first web |
-| Merchant/admin dashboard | Next.js, TypeScript |
+| Restaurant/admin dashboard | Next.js, TypeScript |
 | Delivery partner workflow | Mobile-first web experience |
 | Backend API | Node.js, TypeScript |
 | Database | PostgreSQL |
@@ -51,7 +52,7 @@ We can move to dedicated Android/iOS apps after the pilot demonstrates repeat de
 ## Repository structure
 
 - `customer-app/` — customer-facing mobile-first web experience
-- `merchant-dashboard/` — merchant and operations web dashboard
+- `merchant-dashboard/` — restaurant and operations dashboard
 - `delivery-partner/` — delivery partner mobile-first workflow
 - `backend/` — API and business logic
 - `database/` — schema, migrations and seed data
@@ -59,16 +60,16 @@ We can move to dedicated Android/iOS apps after the pilot demonstrates repeat de
 
 ## Development principles
 
-1. Build and test one complete order journey before adding advanced features.
+1. Build and test one complete restaurant order journey before adding advanced features.
 2. Keep the first service area small and operationally manageable.
-3. Keep prices, availability, delivery fees and order state validated by the server.
+3. Validate menu prices, availability, delivery fees and order state on the server.
 4. Protect personal data and never commit passwords, API keys or payment secrets.
-5. Test with real Anna Nagar merchants and customers before expanding the service area.
+5. Test with real Anna Nagar restaurants and customers before expanding the service area.
 6. Do not claim delivery times or availability that operations cannot reliably meet.
 
 ## Current status
 
-**Stage:** Project setup and Anna Nagar pilot planning.
+**Stage:** Project setup and Anna Nagar restaurant pilot planning.
 
 The repository contains planning documents only. Application code, production infrastructure and payment integrations have not yet been configured.
 
