@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  REJECTED
+  PREPARING
+  READY_FOR_PICKUP
+  PICKED_UP
+  DELIVERED
+  CANCELLED
+}
+
+model Restaurant {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  description String?
+  cuisine String
+  address String
+  area String @default("Anna Nagar")
+  phone String?
+  isOpen Boolean @default(true)
+  isApproved Boolean @default(false)
+  menuItems MenuItem[]
+  orders Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MenuItem {
+  id String @id @default(cuid())
+  restaurantId String
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name String
+  description String?
+  category String
+  pricePaise Int
+  isAvailable Boolean @default(true)
+  isVegetarian Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([restaurantId, isAvailable])
+}
+
+model Order {
+  id String @id @default(cuid())
+  orderNumber String @unique
+  restaurantId String
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+  customerName String
+  customerPhone String
+  deliveryAddress String
+  notes String?
+  status OrderStatus @default(PLACED)
+  subtotalPaise Int
+  deliveryFeePaise Int
+  totalPaise Int
+  items OrderItem[]
+  events OrderStatusEvent[]
+  delivery DeliveryAssignment?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([restaurantId, status, createdAt])
+}
+
+model OrderItem {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String
+  itemName String
+  unitPricePaise Int
+  quantity Int
+}
+
+model OrderStatusEvent {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status OrderStatus
+  note String?
+  createdAt DateTime @default(now())
+  @@index([orderId, createdAt])
+}
+
+model DeliveryAssignment {
+  id String @id @default(cuid())
+  orderId String @unique
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  partnerName String?
+  partnerPhone String?
+  statusNote String?
+  assignedAt DateTime @default(now())
+  pickedUpAt DateTime?
+  deliveredAt DateTime?
+}
