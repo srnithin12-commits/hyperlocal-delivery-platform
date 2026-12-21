@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import {prisma} from "@/lib/prisma";
 import {hashToken} from "@/lib/auth";
+import {checkRateLimit,requestIdentity} from "@/lib/rate-limit";
 
 export const dynamic="force-dynamic";
 
