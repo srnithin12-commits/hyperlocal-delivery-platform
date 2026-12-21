@@ -158,4 +158,7 @@ model DeliveryAssignment {
   assignedAt DateTime @default(now())
   pickedUpAt DateTime?
   deliveredAt DateTime?
+  latitude Float?
+  longitude Float?
+  locationUpdatedAt DateTime?
 }
