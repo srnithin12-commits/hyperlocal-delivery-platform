@@ -1,82 +1,45 @@
-# Hyperlocal Restaurant Delivery Platform
+# NeighbourEats — Hyperlocal Restaurant Delivery Platform
 
-A hyperlocal restaurant discovery and food delivery platform connecting customers with independent restaurants and delivery partners.
+A restaurant-first hyperlocal food ordering MVP planned for Anna Nagar, Chennai.
 
-**First pilot city: Chennai, Tamil Nadu, India.**  
-**Initial pilot locality: Anna Nagar, Chennai.**  
-**Initial business category: Restaurants only.**
+## Locked pilot decisions
 
-We will begin with a compact pocket of Anna Nagar—not the entire locality or Chennai city-wide. The exact service boundary will be set after checking restaurant interest, customer demand and practical delivery routes.
+- City: Chennai, Tamil Nadu, India.
+- Initial locality: Anna Nagar; exact service pocket must be validated on the ground.
+- Category: restaurants and prepared food only.
+- Cart rule: one restaurant per order.
+- Initial product: mobile-first web application with customer storefront, restaurant portal, delivery-partner workflow and operations preview.
+- Delivery operations: human-assisted dispatch during the first pilot.
 
-## Product vision
+## Run the local preview
 
-Help people discover and order food from trusted nearby restaurants through a simple platform, while giving independent restaurants and delivery partners practical tools to manage orders. The product should create value for neighbourhood restaurants rather than simply imitate a large food-delivery app.
+Requirements: Node.js 20+ and npm.
 
-## Chennai restaurant MVP
+1. Copy .env.example to .env.
+2. Leave DEMO_MODE set to true for the sample storefront.
+3. Run npm install.
+4. Run npm run dev.
+5. Open http://localhost:3000.
 
-- Customer experience: enter a delivery address, discover serviceable restaurants, browse menus, customise dishes where supported, place an order and follow its status.
-- Restaurant dashboard: manage restaurant details, menu items, prices, availability, opening hours and incoming orders.
-- Delivery partner experience: view assigned food deliveries and update pickup and delivery progress.
-- Operations: a simple admin view to onboard restaurants, configure the pilot service area and resolve order issues.
-- Localisation: India-focused phone-number sign-in, INR pricing, payment methods subject to provider onboarding, and English-first interface with Tamil support considered for the pilot.
+The demo storefront uses fictional sample restaurants. Test orders are held in server memory and no payment is collected.
 
-## MVP operating assumptions
+## App routes
 
-- Start in a compact Anna Nagar restaurant cluster, initially testing around a 2–3 km operating radius; refine the boundary after route and restaurant checks.
-- A small group of approximately 10–15 onboarded restaurants for the first controlled trial.
-- One restaurant per customer order in the initial release.
-- Use realistic restaurant preparation and delivery estimates; do not promise 10-minute delivery.
-- Begin with simple, human-supported dispatch before building complex automated fleet allocation.
-- Focus on prepared food from restaurants. Do not include groceries, general retail, medicine or other non-restaurant categories in this MVP.
+- / — customer storefront and test checkout.
+- /restaurant — restaurant portal preview.
+- /delivery — delivery-partner workflow preview.
+- /admin — operations planning preview.
 
-These are planning targets, not existing commitments.
+## Technology
 
-## Recommended build approach
+Next.js, React, TypeScript, Prisma and PostgreSQL. Demo mode is available without a database; database mode requires configuration and further implementation.
 
-For the first usable version, favour mobile-friendly web apps (PWA-ready) over building three separate native apps immediately. This reduces cost and complexity while we validate the business.
+## Current development status
 
-| Area | Initial choice |
-|---|---|
-| Customer experience | Next.js, TypeScript, mobile-first web |
-| Restaurant/admin dashboard | Next.js, TypeScript |
-| Delivery partner workflow | Mobile-first web experience |
-| Backend API | Node.js, TypeScript |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Maps and geocoding | Provider to be selected |
-| Payments | India-supported payment provider, subject to onboarding |
-| Version control | GitHub |
+The initial application foundation and data model have been committed. This is not a production-ready or publicly launched platform. Authentication, role-based permissions, payment processing, mapping, notifications, real delivery assignment and hosting are not yet configured. Merchant and delivery APIs are intentionally locked until authentication is implemented.
 
-We can move to dedicated Android/iOS apps after the pilot demonstrates repeat demand.
-
-## Repository structure
-
-- `customer-app/` — customer-facing mobile-first web experience
-- `merchant-dashboard/` — restaurant and operations dashboard
-- `delivery-partner/` — delivery partner mobile-first workflow
-- `backend/` — API and business logic
-- `database/` — schema, migrations and seed data
-- `docs/` — product decisions, requirements and architecture
-
-## Development principles
-
-1. Build and test one complete restaurant order journey before adding advanced features.
-2. Keep the first service area small and operationally manageable.
-3. Validate menu prices, availability, delivery fees and order state on the server.
-4. Protect personal data and never commit passwords, API keys or payment secrets.
-5. Test with real Anna Nagar restaurants and customers before expanding the service area.
-6. Do not claim delivery times or availability that operations cannot reliably meet.
-
-## Current status
-
-**Stage:** Project setup and Anna Nagar restaurant pilot planning.
-
-The repository contains planning documents only. Application code, production infrastructure and payment integrations have not yet been configured.
-
-## Getting started
-
-See [Product overview](docs/PRODUCT_OVERVIEW.md), [Roadmap](docs/ROADMAP.md) and the [Chennai pilot plan](docs/CHENNAI_PILOT_PLAN.md).
+See docs/IMPLEMENTATION_STATUS.md for setup steps and launch blockers. See docs/PRODUCT_OVERVIEW.md and docs/CHENNAI_PILOT_PLAN.md for product scope and pilot assumptions.
 
 ## Security
 
-Never commit `.env` files, credentials, private keys, customer data or production database exports. Use environment variables and example files such as `.env.example`.
+Never commit .env files, passwords, API keys, private keys, customer data or production database exports. Use environment variables and keep secrets out of GitHub.
