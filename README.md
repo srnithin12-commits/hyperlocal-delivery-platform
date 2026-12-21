@@ -2,9 +2,10 @@
 
 A hyperlocal commerce and delivery platform connecting customers with independent neighbourhood businesses and delivery partners.
 
-**First pilot city: Chennai, Tamil Nadu, India.**
+**First pilot city: Chennai, Tamil Nadu, India.**  
+**Initial pilot locality: Anna Nagar, Chennai.**
 
-We will launch in one compact Chennai neighbourhood first—not across the entire city. The objective is to prove that local discovery, ordering and delivery work reliably before expanding.
+We will begin with a compact pocket of Anna Nagar—not the entire locality or Chennai city-wide. The exact service boundary will be set after checking merchant interest, customer demand and practical delivery routes.
 
 ## Product vision
 
@@ -18,11 +19,9 @@ Help people discover and order from trusted nearby businesses through one simple
 - Operations: a simple admin view to onboard merchants, configure the pilot service area and resolve order issues.
 - Localisation: India-focused phone-number sign-in, INR pricing, UPI/card payment integration when approved, and English-first interface with Tamil support considered for the pilot.
 
-The first pilot will use one neighbourhood selected after merchant and delivery validation. The exact locality is intentionally not fixed yet.
-
 ## MVP operating assumptions
 
-- One compact service zone, initially around a 2–3 km operating radius, adjusted after route and merchant checks.
+- Start in a compact Anna Nagar merchant cluster, initially testing around a 2–3 km operating radius; refine the boundary after route and merchant checks.
 - A small group of approximately 10–15 onboarded merchants for the first controlled trial.
 - Start with one manageable category or a tightly limited set of everyday-needs categories.
 - Use realistic delivery windows; do not promise 10-minute delivery.
@@ -64,12 +63,12 @@ We can move to dedicated Android/iOS apps after the pilot demonstrates repeat de
 2. Keep the first service area small and operationally manageable.
 3. Keep prices, availability, delivery fees and order state validated by the server.
 4. Protect personal data and never commit passwords, API keys or payment secrets.
-5. Test with real Chennai merchants and customers before expanding the service area.
+5. Test with real Anna Nagar merchants and customers before expanding the service area.
 6. Do not claim delivery times or availability that operations cannot reliably meet.
 
 ## Current status
 
-**Stage:** Project setup and Chennai pilot planning.
+**Stage:** Project setup and Anna Nagar pilot planning.
 
 The repository contains planning documents only. Application code, production infrastructure and payment integrations have not yet been configured.
 
